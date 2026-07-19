@@ -1,0 +1,27 @@
+Features of the ATM Simulation Project -
+
+Secure Login Authentication- Users must enter the correct ATM PIN to access their account.
+Limited Login Attempts- Allows up to 3 PIN attempts before blocking access.
+Balance Inquiry- Displays the current account balance.
+Deposit Money- Enables users to deposit money into their account.
+Withdraw Money- Allows users to withdraw money while checking for sufficient balance.
+Insufficient Balance Validation- Prevents withdrawals that exceed the available balance.
+Invalid Amount Validation- Rejects deposits or withdrawals with zero or negative amounts.
+PIN Change Facility- Allows users to securely change their ATM PIN after verifying the current PIN.
+Mini Statement- Displays the current account balance as a simple account summary.
+Menu-Driven Interface- Provides an easy-to-use command-line menu for navigation.
+Continuous Transactions- Users can perform multiple transactions until they choose to exit.
+Exit Option- Safely ends the ATM session.
+Built Using Core Python Concepts- Implements variables, dictionaries, functions, conditional
+statements, loops, user input, and the match-case statement.
+
+Python Concepts Used-
+
+Variables and Data Types
+Dictionaries
+Functions
+Conditional Statements (if-else)
+Loops (while)
+User Input (input())
+Match-Case Statement (Python 3.10+)
+Basic Validation and Error Handling
