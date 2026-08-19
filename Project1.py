@@ -1,110 +1,109 @@
-''' Project 1 - Student Management System
+# ATM Simulation Project (Python)
 
-Concepts Used: List, Dictionary, Functions, Loops
+account = {
+    "pin": 1234,
+    "balance": 10000
+}
 
-Scope of Work :
+# Check Balance
+def check_balance():
+    print(f"\nCurrent Balance: ₹{account['balance']}")
 
-Add student
-View students
-Search student by Roll No
-Update marks
-Delete student
-'''
+# Deposit Money
+def deposit(amount):
+    account["balance"] += amount
+    print(f"₹{amount} deposited successfully.")
+    print(f"Updated Balance: ₹{account['balance']}")
 
-# Student Management System
-
-students = {}
-
-# Add Student
-def add_student():
-    roll_no = int(input("Enter Roll Number: "))
-
-    if roll_no in students:
-        print("Student already exists!")
-        return
-
-    name = input("Enter Student Name: ")
-    marks = float(input("Enter Marks: "))
-
-    students[roll_no] = {
-        "name": name,
-        "marks": marks
-    }
-
-    print("Student added successfully!")
-
-# View All Students
-def view_students():
-    if not students:
-        print("No students found!")
-        return
-
-    print("\n--- Student Records ---")
-    for roll_no, details in students.items():
-        print(
-            f"Roll No: {roll_no}, "
-            f"Name: {details['name']}, "
-            f"Marks: {details['marks']}"
-        )
-
-# Search Student
-def search_student():
-    roll_no = int(input("Enter Roll Number to Search: "))
-
-    if roll_no in students:
-        print("\nStudent Found")
-        print("Roll No :", roll_no)
-        print("Name    :", students[roll_no]["name"])
-        print("Marks   :", students[roll_no]["marks"])
+# Withdraw Money
+def withdraw(amount):
+    if amount > account["balance"]:
+        print("Insufficient Balance!")
     else:
-        print("Student not found!")
+        account["balance"] -= amount
+        print(f"₹{amount} withdrawn successfully.")
+        print(f"Remaining Balance: ₹{account['balance']}")
 
-# Update Marks
-def update_marks():
-    roll_no = int(input("Enter Roll Number: "))
+# Change PIN
+def change_pin():
+    old_pin = int(input("Enter Current PIN: "))
 
-    if roll_no in students:
-        new_marks = float(input("Enter New Marks: "))
-        students[roll_no]["marks"] = new_marks
-        print("Marks updated successfully!")
+    if old_pin == account["pin"]:
+        new_pin = int(input("Enter New PIN: "))
+        account["pin"] = new_pin
+        print("PIN Changed Successfully!")
     else:
-        print("Student not found!")
+        print("Incorrect PIN!")
 
-# Delete Student
-def delete_student():
-    roll_no = int(input("Enter Roll Number to Delete: "))
+# Mini Statement
+def mini_statement():
+    print("\n----- MINI STATEMENT -----")
+    print(f"Account Balance : ₹{account['balance']}")
+    print("--------------------------")
 
-    if roll_no in students:
-        del students[roll_no]
-        print("Student deleted successfully!")
-    else:
-        print("Student not found!")
+# Login Function
+def login():
+    attempts = 3
 
-# Main Menu
-while True:
-    print("\n===== Student Management System =====")
-    print("1. Add Student")
-    print("2. View Students")
-    print("3. Search Student")
-    print("4. Update Marks")
-    print("5. Delete Student")
-    print("6. Exit")
-    choice = int(input("Enter your choice: "))
+    while attempts > 0:
+        pin = int(input("Enter ATM PIN: "))
 
-    match choice:
-        case 1:
-            add_student()
-        case 2:
-            view_students()
-        case 3:
-            search_student()
-        case 4:
-            update_marks()
-        case 5:
-            delete_student()
-        case 6:
-            print("Thank you!")
-            break
+        if pin == account["pin"]:
+            print("\nLogin Successful!")
+            return True
+        else:
+            attempts -= 1
+            print(f"Incorrect PIN! Attempts Left: {attempts}")
 
-        case _:
-            print("Invalid Choice!")
+    return False
+
+
+# Main Program
+print("===== WELCOME TO PYTHON ATM =====")
+
+if login():
+
+    while True:
+
+        print("\n===== ATM MENU =====")
+        print("1. Check Balance")
+        print("2. Deposit Money")
+        print("3. Withdraw Money")
+        print("4. Change PIN")
+        print("5. Mini Statement")
+        print("6. Exit")
+
+        choice = int(input("Enter Choice: "))
+        match choice:
+
+            case 1:
+                check_balance()
+
+            case 2:
+                amount = float(input("Enter Amount to Deposit: ₹"))
+                if amount <= 0:
+                    print("Invalid Amount!")
+                    continue
+                deposit(amount)
+
+            case 3:
+                amount = float(input("Enter Amount to Withdraw: ₹"))
+                if amount <= 0:
+                    print("Invalid Amount!")
+                    continue
+                withdraw(amount)
+
+            case 4:
+                change_pin()
+
+            case 5:
+                mini_statement()
+
+            case 6:
+                print("Thank You For Using Python ATM!")
+                break
+
+            case _:
+                print("Invalid Choice!")
+else:
+    print("ATM Blocked! Too Many Incorrect Attempts.")

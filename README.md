@@ -53,9 +53,9 @@ The ATM Simulation System is a beginner-friendly Python project developed to str
 ```
 ATM-Simulation-System/
 │
-├── Project.py
 ├── Project1.py
-├── Project.txt
+├── Project1.txt
+├── Project2.py
 └── README.md
 ```
 
@@ -74,7 +74,7 @@ git clone https://github.com/iqrakhan07/ATM-Simulation-System.git
 3. Run the Python file:
 
 ```bash
-python Project.py
+python Project1.py
 ```
 
 ---
@@ -142,11 +142,9 @@ Thank You For Using Python ATM!
 
 ---
 
-## 👩‍💻 Author
+## Author
 
 **Iqra Khan**
-
-GitHub: https://github.com/iqrakhan07
 
 ---
 
